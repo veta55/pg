@@ -9,7 +9,7 @@ def download_url_and_get_all_hrefs(url):
     hrefs = []
 
     if response.status_code == 200:
-        hrefs = re.findall(r'<a\s+href="(.*?)"', response.text)
+        hrefs = re.findall(r'\bhref\s*=\s*["\']([^"\']+)["\']', response.text)
 
     return hrefs
 
